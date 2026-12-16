@@ -1,1 +1,374 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VYRO | Change The Ordinary</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+
+:root {
+  --bg:#0b0b0b;
+  --card:#151515;
+  --text:#fff;
+  --muted:#999;
+  --accent:#c6ff35;
+  --border:#292929;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:'Cairo',sans-serif;
+}
+button{font-family:inherit;cursor:pointer}
+header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 6%;border-bottom:1px solid var(--border);
+  position:sticky;top:0;background:#0b0b0bf2;z-index:10;
+}
+.logo{font-size:32px;font-weight:900;letter-spacing:5px}
+.logo span{color:var(--accent)}
+.cart-btn{
+  background:#202020;color:white;border:1px solid #444;
+  padding:10px 16px;border-radius:12px;font-weight:bold;
+}
+.hero{
+  min-height:570px;padding:80px 7%;
+  display:flex;align-items:center;
+  background:radial-gradient(ellipse at 80% 50%,#292929,#0b0b0b 65%);
+}
+.hero-content{max-width:650px}
+.tag{color:var(--accent);letter-spacing:4px;font-weight:bold}
+.hero h1{font-size:clamp(48px,9vw,90px);line-height:1.1;margin:20px 0}
+.hero h1 span{color:var(--accent)}
+.hero p{color:#aaa;font-size:18px;line-height:2}
+.main-btn{
+  background:var(--accent);color:#111;border:0;
+  padding:14px 30px;border-radius:12px;
+  font-weight:900;font-size:16px;margin-top:15px;
+}
+section{padding:65px 6%}
+.section-head{text-align:center;margin-bottom:35px}
+.section-head h2{font-size:32px;margin-bottom:5px}
+.section-head p{color:var(--muted)}
+.products{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
+}
+.product{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:17px;overflow:hidden;transition:.3s;
+}
+.product:hover{transform:translateY(-5px);border-color:#777}
+.product img{
+  width:100%;aspect-ratio:1/1;object-fit:cover;
+  background:#222;display:block;
+}
+.product-info{padding:18px}
+.product-info h3{margin:0 0 8px;font-size:19px}
+.price{color:var(--accent);font-size:20px;font-weight:900}
+.product-info select{
+  width:100%;padding:11px;margin:12px 0;
+  background:#222;color:white;border:1px solid #444;border-radius:8px;
+}
+.add{
+  width:100%;padding:12px;background:var(--accent);
+  color:#111;border:0;border-radius:9px;font-weight:900;
+}
+.about{
+  background:#141414;text-align:center;border-block:1px solid var(--border);
+}
+.about p{max-width:650px;margin:auto;color:#aaa;line-height:2}
+footer{
+  text-align:center;padding:35px;color:#777;
+  border-top:1px solid var(--border);
+}
+.overlay{
+  display:none;position:fixed;inset:0;background:#000c;
+  z-index:20;overflow:auto;padding:20px;
+}
+.modal{
+  max-width:500px;margin:30px auto;background:#171717;
+  border:1px solid #444;border-radius:17px;padding:23px;
+}
+.modal h2{margin-top:0}
+.close{float:left;background:none;color:white;border:0;font-size:25px}
+.cart-item{
+  display:flex;justify-content:space-between;gap:10px;
+  border-bottom:1px solid #333;padding:12px 0;
+}
+.cart-item button{background:#333;color:white;border:0;border-radius:6px;padding:5px 10px}
+.total{font-size:22px;color:var(--accent);font-weight:bold;margin:20px 0}
+.field{margin:13px 0}
+.field label{display:block;margin-bottom:5px}
+.field input,.field select,.field textarea{
+  width:100%;padding:12px;background:#242424;
+  color:white;border:1px solid #444;border-radius:8px;
+  font-family:inherit;
+}
+.payment{
+  display:block;padding:13px;border:1px solid #444;
+  border-radius:9px;margin:10px 0;cursor:pointer;
+}
+.payment input{margin-left:8px}
+.note{color:#aaa;font-size:13px;line-height:1.8}
+@media(max-width:750px){
+  .products{grid-template-columns:repeat(2,1fr);gap:12px}
+  .product-info{padding:12px}
+  .product-info h3{font-size:16px}
+  .hero{min-height:440px;padding:50px 7%}
+}
+@media(max-width:420px){
+  .products{grid-template-columns:1fr 1fr}
+  .logo{font-size:25px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">VYRO<span>.</span></div>
+  <button class="cart-btn" onclick="openCart()">
+    🛍️ السلة <span id="count">0</span>
+  </button>
+</header>
+
+<div class="hero">
+  <div class="hero-content">
+    <div class="tag">STREETWEAR / DROP 001</div>
+    <h1>BE BOLD.<br><span>BE VYRO.</span></h1>
+    <p>
+      ستايلك مش محتاج إذن.
+      اكتشف قطع VYRO المصممة للي بيختاروا يكونوا مختلفين.
+    </p>
+    <button class="main-btn"
+      onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">
+      اكتشف المجموعة ↙
+    </button>
+  </div>
+</div>
+
+<section id="shop">
+  <div class="section-head">
+    <h2>THE COLLECTION</h2>
+    <p>اكتشف أول مجموعة من VYRO</p>
+  </div>
+
+  <div class="products" id="products"></div>
+</section>
+
+<section class="about">
+  <h2>CHANGE THE ORDINARY.</h2>
+  <p>
+    VYRO مش مجرد ملابس، دي طريقة تعبر بيها عن شخصيتك.
+    اختار تصميمك وخليك مختلف.
+  </p>
+</section>
+
+<footer>
+  <div class="logo">VYRO<span>.</span></div>
+  <p>CHANGE THE ORDINARY.</p>
+  <p>© 2026 VYRO. All Rights Reserved.</p>
+</footer>
+
+<!-- CART -->
+<div class="overlay" id="cartOverlay">
+  <div class="modal">
+    <button class="close" onclick="closeCart()">×</button>
+    <h2>🛍️ سلة التسوق</h2>
+    <div id="cartItems"></div>
+    <div class="total" id="total">الإجمالي: 0 جنيه</div>
+    <button class="main-btn" style="width:100%" onclick="checkout()">
+      إتمام الطلب
+    </button>
+  </div>
+</div>
+
+<!-- CHECKOUT -->
+<div class="overlay" id="checkoutOverlay">
+  <div class="modal">
+    <button class="close" onclick="closeCheckout()">×</button>
+    <h2>إتمام الطلب</h2>
+
+    <div class="field">
+      <label>الاسم بالكامل</label>
+      <input id="customer" placeholder="اكتب اسمك">
+    </div>
+
+    <div class="field">
+      <label>رقم الهاتف</label>
+      <input id="phone" type="tel" placeholder="01xxxxxxxxx">
+    </div>
+
+    <div class="field">
+      <label>المحافظة والعنوان بالتفصيل</label>
+      <textarea id="address" rows="3" placeholder="اكتب عنوان التوصيل"></textarea>
+    </div>
+
+    <div class="field">
+      <label>طريقة الدفع</label>
+
+      <label class="payment">
+        <input type="radio" name="payment" value="عند الاستلام" checked>
+        💵 الدفع عند الاستلام
+      </label>
+
+      <label class="payment">
+        <input type="radio" name="payment" value="تحويل إلكتروني">
+        📱 الدفع الإلكتروني (تحويل أو محفظة)
+      </label>
+    </div>
+
+    <p class="note">
+      عند اختيار الدفع الإلكتروني سيتم التواصل معك لتأكيد بيانات التحويل.
+      لا تدخل بيانات بطاقتك البنكية هنا.
+    </p>
+
+    <button class="main-btn" style="width:100%" onclick="sendOrder()">
+      تأكيد الطلب عبر واتساب
+    </button>
+  </div>
+</div>
+
+<script>
+const products = [
+  {
+    id:1,
+    name:"Breaking Bad Sweatshirt",
+    price:650,
+    image:"images/breakingbad.jpg"
+  },
+  {
+    id:2,
+    name:"Scarface Sweatshirt",
+    price:650,
+    image:"images/scarface.jpg"
+  },
+  {
+    id:3,
+    name:"VYRO Classic",
+    price:550,
+    image:"images/classic.jpg"
+  }
+];
+
+let cart=[];
+
+function renderProducts(){
+  document.getElementById("products").innerHTML=products.map(p=>`
+    <div class="product">
+      <img src="${p.image}" alt="${p.name}"
+      onerror="this.style.background='#222'">
+      <div class="product-info">
+        <h3>${p.name}</h3>
+        <div class="price">${p.price} جنيه</div>
+        <select id="size-${p.id}">
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+          <option value="XXL">XXL</option>
+        </select>
+        <button class="add" onclick="addToCart(${p.id})">
+          أضف إلى السلة +
+        </button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function addToCart(id){
+  const p=products.find(x=>x.id===id);
+  const size=document.getElementById("size-"+id).value;
+  const existing=cart.find(x=>x.id===id&&x.size===size);
+
+  if(existing) existing.qty++;
+  else cart.push({...p,size,qty:1});
+
+  updateCart();
+  alert("تمت إضافة المنتج للسلة");
+}
+
+function updateCart(){
+  document.getElementById("count").textContent=
+    cart.reduce((s,x)=>s+x.qty,0);
+
+  document.getElementById("cartItems").innerHTML=
+    cart.length?cart.map((x,i)=>`
+      <div class="cart-item">
+        <div>
+          <b>${x.name}</b><br>
+          المقاس: ${x.size}<br>
+          ${x.price} جنيه × ${x.qty}
+        </div>
+        <button onclick="removeItem(${i})">حذف</button>
+      </div>
+    `).join(""):"السلة فارغة حالياً";
+
+  document.getElementById("total").textContent=
+    "الإجمالي: "+cart.reduce((s,x)=>s+x.price*x.qty,0)+" جنيه";
+}
+
+function removeItem(i){
+  cart.splice(i,1);
+  updateCart();
+}
+
+function openCart(){
+  document.getElementById("cartOverlay").style.display="block";
+}
+function closeCart(){
+  document.getElementById("cartOverlay").style.display="none";
+}
+function checkout(){
+  if(!cart.length)return alert("السلة فارغة");
+  closeCart();
+  document.getElementById("checkoutOverlay").style.display="block";
+}
+function closeCheckout(){
+  document.getElementById("checkoutOverlay").style.display="none";
+}
+
+function sendOrder(){
+  const name=document.getElementById("customer").value.trim();
+  const phone=document.getElementById("phone").value.trim();
+  const address=document.getElementById("address").value.trim();
+  const payment=document.querySelector('input[name="payment"]:checked').value;
+
+  if(!name||!phone||!address)
+    return alert("من فضلك أكمل بيانات الطلب");
+
+  const items=cart.map(x=>
+    `${x.name} - مقاس ${x.size} - عدد ${x.qty} - ${x.price*x.qty} جنيه`
+  ).join("\n");
+
+  const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+
+  const message=
+`طلب جديد من متجر VYRO
+الاسم: ${name}
+الهاتف: ${phone}
+العنوان: ${address}
+
+المنتجات:
+${items}
+
+الإجمالي: ${total} جنيه
+طريقة الدفع: ${payment}`;
+
+  // استبدل الرقم برقم واتساب المتجر بكود مصر 20
+  const whatsappNumber="201XXXXXXXXX";
+
+  if(whatsappNumber.includes("X"))
+    return alert("يجب إضافة رقم واتساب المتجر داخل الكود أولاً");
+
+  window.open(
+    "https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(message),
+    "_blank"
+  );
+}
+
+renderProducts();
+updateCart();
+</script>
+</body>
+</html>
 
